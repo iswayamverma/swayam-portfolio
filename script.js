@@ -329,32 +329,150 @@ document.addEventListener('DOMContentLoaded', () => {
 
 
   /* ================================================
-     PROJECT FILTER
+     PINNED PROJECT SHOWCASE
      ================================================ */
-  const filterBtns  = document.querySelectorAll('.filter-btn');
-  const projectCards = document.querySelectorAll('.project-card');
+  const projectRunway = document.getElementById('projectRunway');
+  const projectCardHost = document.getElementById('projectCardHost');
+  const projectTemplates = [...document.querySelectorAll('.project-trace-template')];
+  const projectTimeline = document.querySelector('.project-timeline');
+  const projectTimelineRail = document.getElementById('projectTimelineRail');
+  const projectTimelineNodes = document.querySelectorAll('.project-timeline-node');
+  const projectTimelineIndex = document.getElementById('projectTimelineIndex');
+  const projectTimelineTitle = document.getElementById('projectTimelineTitle');
+  const projectTimelineSubtitle = document.getElementById('projectTimelineSubtitle');
 
-  filterBtns.forEach(btn => {
-    btn.addEventListener('click', () => {
-      // Update active button
-      filterBtns.forEach(b => b.classList.remove('active'));
-      btn.classList.add('active');
+  if (
+    projectRunway &&
+    projectCardHost &&
+    projectTemplates.length &&
+    projectTimeline &&
+    projectTimelineRail &&
+    projectTimelineNodes.length &&
+    projectTimelineIndex &&
+    projectTimelineTitle &&
+    projectTimelineSubtitle
+  ) {
+    const desktopQuery = window.matchMedia('(min-width: 1025px)');
+    let activeIndex = -1;
+    let isDesktop = desktopQuery.matches;
+    let scrollFrame = 0;
 
-      const filter = btn.dataset.filter;
+    const renderSingleProject = (index, animate) => {
+      const fragment = projectTemplates[index].content.cloneNode(true);
+      const card = fragment.querySelector('.project-trace');
+      const content = card.querySelector('.project-trace-content');
+      projectCardHost.classList.remove('is-stack');
+      if (animate) content.classList.add('is-entering');
+      projectCardHost.replaceChildren(fragment);
 
-      projectCards.forEach(card => {
-        const match = filter === 'all' || card.dataset.category === filter;
-        if (match) {
-          card.classList.remove('hidden');
-          // Trigger re-reveal animation
-          card.classList.remove('visible');
-          setTimeout(() => card.classList.add('visible'), 50);
-        } else {
-          card.classList.add('hidden');
+      if (animate) {
+        window.requestAnimationFrame(() => {
+          window.requestAnimationFrame(() => content.classList.remove('is-entering'));
+        });
+      }
+    };
+
+    const renderProjectStack = () => {
+      const cards = projectTemplates.map((template) => template.content.cloneNode(true));
+      projectCardHost.classList.add('is-stack');
+      projectCardHost.replaceChildren(...cards);
+    };
+
+    const setActiveProject = (index, animate) => {
+      if (!Number.isInteger(index) || index < 0 || index >= projectTemplates.length) {
+        console.error(`Invalid project index: ${index}`);
+        return;
+      }
+
+      const project = projectTemplates[index];
+      const changed = index !== activeIndex;
+      activeIndex = index;
+      projectTimelineIndex.textContent = `${String(index + 1).padStart(2, '0')} · ${project.dataset.projectLabel}`;
+      projectTimelineTitle.textContent = project.dataset.projectTitle;
+      projectTimelineSubtitle.textContent = project.dataset.projectSubtitle;
+
+      projectTimelineNodes.forEach((node) => {
+        const isActive = Number(node.dataset.projectIndex) === index;
+        node.classList.toggle('active', isActive);
+        if (isActive) node.setAttribute('aria-current', 'step');
+        else node.removeAttribute('aria-current');
+      });
+
+      const activeNode = projectTimelineNodes[index];
+      const timelineBounds = projectTimeline.getBoundingClientRect();
+      const nodeBounds = activeNode.getBoundingClientRect();
+      const readoutY = nodeBounds.top - timelineBounds.top + nodeBounds.height / 2;
+      projectTimeline.style.setProperty('--project-readout-y', `${readoutY}px`);
+
+      if (isDesktop && changed) renderSingleProject(index, animate);
+    };
+
+    const updateScrollProgress = () => {
+      scrollFrame = 0;
+      if (!isDesktop) return;
+
+      const scrollDistance = projectRunway.offsetHeight - window.innerHeight;
+      if (scrollDistance <= 0) return;
+      const runwayTop = projectRunway.getBoundingClientRect().top + window.scrollY;
+      const progress = Math.max(0, Math.min(
+        (window.scrollY - runwayTop) / scrollDistance,
+        0.999
+      ));
+      const nextIndex = Math.floor(progress * projectTemplates.length);
+      if (nextIndex !== activeIndex) setActiveProject(nextIndex, true);
+    };
+
+    const scheduleProgressUpdate = () => {
+      if (!isDesktop || scrollFrame) return;
+      scrollFrame = window.requestAnimationFrame(updateScrollProgress);
+    };
+
+    const handleViewportChange = () => {
+      const desktop = desktopQuery.matches;
+      if (desktop === isDesktop) {
+        scheduleProgressUpdate();
+        return;
+      }
+
+      isDesktop = desktop;
+      if (isDesktop) {
+        if (activeIndex < 0) setActiveProject(0, false);
+        else renderSingleProject(activeIndex, false);
+        scheduleProgressUpdate();
+      } else {
+        renderProjectStack();
+      }
+    };
+
+    projectTimelineNodes.forEach((node) => {
+      node.addEventListener('click', () => {
+        if (!isDesktop) return;
+        const index = Number(node.dataset.projectIndex);
+        if (!Number.isInteger(index) || index < 0 || index >= projectTemplates.length) {
+          console.error(`Invalid project timeline index: ${node.dataset.projectIndex}`);
+          return;
         }
+
+        const scrollDistance = projectRunway.offsetHeight - window.innerHeight;
+        const runwayTop = projectRunway.getBoundingClientRect().top + window.scrollY;
+        window.scrollTo({
+          top: runwayTop + (index / projectTemplates.length) * scrollDistance,
+          behavior: 'smooth'
+        });
       });
     });
-  });
+
+    window.addEventListener('scroll', scheduleProgressUpdate, { passive: true });
+    window.addEventListener('resize', handleViewportChange);
+    desktopQuery.addEventListener('change', handleViewportChange);
+
+    setActiveProject(0, false);
+    if (isDesktop) {
+      scheduleProgressUpdate();
+    } else {
+      renderProjectStack();
+    }
+  }
 
 
   /* ================================================

@@ -252,189 +252,198 @@
   </section>
 
   <section class="projects section" id="projects">
-    <div class="container">
-      <div class="section-tag reveal-up">What I've Built</div>
-      <h2 class="section-title center reveal-up">Featured <span class="highlight">Projects</span></h2>
-      <p class="section-sub reveal-up">Flagship backend and AI systems, plus products built for real users.
-      </p>
+    <div class="projects-container">
+      <header class="projects-header">
+        <p class="projects-label">Projects</p>
+        <h2 class="projects-title">Selected work.</h2>
+        <p class="projects-subtitle">Flagship backend systems, agentic AI architectures, and full-stack products built for real users.</p>
+        <div class="projects-scroll-prompt"><span>Scroll to explore</span></div>
+      </header>
+    </div>
 
-      <!-- Filter Buttons -->
-      <div class="filter-bar reveal-up">
-        <button class="filter-btn active" data-filter="all">All</button>
-        <button class="filter-btn" data-filter="fullstack">Full Stack</button>
-        <button class="filter-btn" data-filter="frontend">Frontend</button>
-        <button class="filter-btn" data-filter="backend">Backend</button>
+    <div class="project-scroll-runway" id="projectRunway">
+      <div class="project-sticky-stage">
+        <div class="project-showcase-inner">
+        <aside class="project-timeline" aria-label="Project timeline">
+          <div class="project-timeline-rail" id="projectTimelineRail" role="group" aria-label="Jump to a project">
+            <button class="project-timeline-node active" type="button" data-project-index="0" aria-label="Scroll to MessMate" aria-current="step"></button>
+            <button class="project-timeline-node" type="button" data-project-index="1" aria-label="Scroll to Virtual AI Doctor"></button>
+            <button class="project-timeline-node" type="button" data-project-index="2" aria-label="Scroll to Garv Jaisal Verma"></button>
+            <button class="project-timeline-node" type="button" data-project-index="3" aria-label="Scroll to Black Heart"></button>
+            <button class="project-timeline-node" type="button" data-project-index="4" aria-label="Scroll to Developer Portfolio"></button>
+          </div>
+          <div class="project-timeline-readout" aria-live="polite" aria-atomic="true">
+            <p class="project-timeline-index" id="projectTimelineIndex">01 · FLAGSHIP</p>
+            <h3 class="project-timeline-title" id="projectTimelineTitle">MessMate</h3>
+            <p class="project-timeline-subtitle" id="projectTimelineSubtitle">Mess meal tracking &amp; billing platform</p>
+            <p class="project-timeline-hint">Scroll to explore</p>
+          </div>
+        </aside>
+
+        <div class="project-card-host" id="projectCardHost" aria-live="polite"></div>
+        </div>
       </div>
 
-      <div class="projects-grid" id="projectsGrid">
-
-        <div class="project-card reveal-up" data-category="fullstack">
-          <div class="project-img-wrap">
-            <img
-              src="https://res.cloudinary.com/dnamu1f9w/image/upload/q_auto,f_auto,w_600/projectBackground_msah8z.png"
-              alt="Portfolio" class="project-img" />
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="https://github.com/Swayamverma8/swayam-portfolio" target="_blank" rel="noopener noreferrer" class="proj-link"><i
-                    data-lucide="github"></i> Code</a>
-                <a href="https://swayam-portfolio-eta.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link"><i
-                    data-lucide="external-link"></i> Live</a>
+      <template class="project-trace-template" data-project-label="FLAGSHIP" data-project-title="MessMate" data-project-subtitle="Mess meal tracking &amp; billing platform">
+        <article class="project-trace">
+          <div class="project-trace-content">
+            <div class="project-trace-meta"><span>Project Trace</span><span>01 / 05</span></div>
+            <div class="project-trace-heading">
+              <div>
+                <p class="project-trace-eyebrow">Flagship · Production PWA</p>
+                <h3 class="project-trace-title">MessMate</h3>
+                <p class="project-trace-subtitle">Mess meal tracking &amp; billing platform</p>
               </div>
+              <div class="project-trace-metric"><strong>50+ Users</strong><span>Active Customers</span></div>
             </div>
-            <span class="project-badge">Live</span>
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span>HTML/CSS</span><span>JavaScript</span><span>Spring Boot</span><span>Vercel</span><span>Render</span>
-            </div>
-            <h3 class="project-title">Developer Portfolio</h3>
-            <p class="project-desc">
-              A full-stack developer portfolio with a working contact form backend built with Spring Boot and Brevo API,
-              deployed on Vercel and Render.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card flagship reveal-up delay-1" data-category="backend">
-          <div class="project-img-wrap">
-            <img src="https://res.cloudinary.com/dnamu1f9w/image/upload/v1778134855/projectBackground_nuhxax.png"
-              alt="Virtual AI Doctor" class="project-img" />
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="https://github.com/Swayamverma8/Virtual-Ai-Doctor" target="_blank" rel="noopener noreferrer" class="proj-link"><i
-                    data-lucide="github"></i> Code</a>
-
-                <a href="https://virtual-ai-doctor-frontend.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link"><i
-                    data-lucide="external-link"></i> Live</a>
+            <p class="project-trace-summary">A mobile-first PWA used daily by a mess business serving 50+ real customers, replacing manual paper notebooks with real-time digital tracking.</p>
+            <ol class="project-trace-highlights">
+              <li><span>01</span><p>Built real-time customer balance, meal attendance, and usage-based billing workflows.</p></li>
+              <li><span>02</span><p>Engineered offline-first sync with Service Workers and a bilingual English/Hindi interface.</p></li>
+              <li><span>03</span><p>Automated payment reminders and Firebase Firestore security rules for reliable daily operations.</p></li>
+            </ol>
+            <footer class="project-trace-footer">
+              <div class="project-trace-tags" aria-label="Technologies used">
+                <span>JavaScript</span><span>Firebase</span><span>PWA</span><span>Service Workers</span><span>Netlify</span>
               </div>
-            </div>
-            <span class="project-badge">Flagship</span>
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span>Spring Boot</span><span>Spring AI</span><span>MCP</span><span>JWT</span><span>MySQL</span><span>Groq
-                AI</span>
-            </div>
-            <h3 class="project-title">Virtual AI Doctor</h3>
-            <p class="project-desc">
-              An agentic healthcare platform built with Spring AI and MCP. The model calls tools to fetch
-              patient context and assess severity, with persistent conversations, JWT-secured APIs,
-              multilingual symptom analysis, and automated alerts for high-severity consultations.
-            </p>
-          </div>
-        </div>
-        
-        <div class="project-card reveal-up delay-2" data-category="frontend">
-          <div class="project-img-wrap">
-            <img src="https://res.cloudinary.com/dnamu1f9w/image/upload/q_auto,f_auto,w_600/newBandPicture_bkbcte.jpg"
-              alt="Black Heart Band Website" class="project-img" />
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="https://github.com/Swayamverma8/blackheart" target="_blank" rel="noopener noreferrer" class="proj-link"><i
-                    data-lucide="github"></i> Code</a>
-
-                <a href="https://blackheart-three.vercel.app" target="_blank" rel="noopener noreferrer" class="proj-link"><i
-                    data-lucide="external-link"></i> Live</a>
+              <div class="project-trace-actions">
+                <a href="https://github.com/iswayamverma/messmate" target="_blank" rel="noopener noreferrer" class="project-trace-source">Source <span aria-hidden="true">↗</span></a>
+                <a href="https://messmate-swayam.netlify.app/" target="_blank" rel="noopener noreferrer" class="project-trace-visit">Visit <span aria-hidden="true">↗</span></a>
               </div>
-            </div>
-            <span class="project-badge">Live</span>
+            </footer>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span>
-            </div>
-            <h3 class="project-title">Black Heart — Band Website</h3>
-            <p class="project-desc">
-              Official website for <strong>Black Heart</strong>, a Bollywood, Sufi &amp; Rock band
-              from Delhi, India. Built with a cinematic video hero, custom audio player, band showcase,
-              live events section, gallery with YouTube integration, and full backend with booking
-              &amp; contact system.
-            </p>
-          </div>
-        </div>
+        </article>
+      </template>
 
-        <div class="project-card reveal-up" data-category="frontend">
-          <div class="project-img-wrap">
-            <img
-              src="https://res.cloudinary.com/dnamu1f9w/image/upload/q_auto,f_auto,w_600/v1787451720/project4Picture_xzwhzr.png"
-              alt="Garv Jaisal Verma Official Website" class="project-img" />
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="https://github.com/iswayamverma/Garv-Jaisal-Verma---Official-Website" target="_blank" rel="noopener noreferrer" class="proj-link"><i data-lucide="github"></i> Code</a>
-
-                <a href="https://garv-jaisal-verma-official-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="proj-link"><i
-                    data-lucide="external-link"></i> Live</a>
+      <template class="project-trace-template" data-project-label="FLAGSHIP" data-project-title="Virtual AI Doctor" data-project-subtitle="Tool-calling healthcare assistant with MCP">
+        <article class="project-trace">
+          <div class="project-trace-content">
+            <div class="project-trace-meta"><span>Project Trace</span><span>02 / 05</span></div>
+            <div class="project-trace-heading">
+              <div>
+                <p class="project-trace-eyebrow">Flagship · Agentic AI</p>
+                <h3 class="project-trace-title">Virtual AI Doctor</h3>
+                <p class="project-trace-subtitle">Tool-calling healthcare assistant with MCP</p>
               </div>
+              <div class="project-trace-metric"><strong>Spring AI</strong><span>MCP + Groq LLM</span></div>
             </div>
-            <span class="project-badge">Live</span>
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span>Next.js</span><span>React</span><span>Vercel</span>
-            </div>
-            <h3 class="project-title">Garv Jaisal Verma — Official Website</h3>
-            <p class="project-desc">
-              Official artist website for singer-songwriter and producer Garv Jaisal Verma, featuring
-              a discography and music player, streaming links across Spotify and Apple Music, an
-              artist bio, a press/media kit for bookings, and a contact page for collaborations.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card flagship reveal-up delay-1" data-category="fullstack">
-          <div class="project-img-wrap">
-            <img src="https://res.cloudinary.com/dnamu1f9w/image/upload/q_auto,f_auto,w_600/v1790740775/Screenshot_2026-09-30_092828_eada4q.png" alt="MessMate — Mess Meal Tracking Platform" class="project-img" />
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="https://github.com/iswayamverma/messmate" target="_blank" rel="noopener noreferrer" class="proj-link"><i data-lucide="github"></i> Code</a>
-                <a href="https://messmate-swayam.netlify.app/" target="_blank" rel="noopener noreferrer" class="proj-link"><i data-lucide="external-link"></i> Live</a>
+            <p class="project-trace-summary">An agentic healthcare platform built with Spring AI and Model Context Protocol (MCP) to fetch patient context, assess symptom severity, and trigger alerts.</p>
+            <ol class="project-trace-highlights">
+              <li><span>01</span><p>Orchestrated multi-step MCP tool calls with persistent conversation memory and structured severity scoring.</p></li>
+              <li><span>02</span><p>Secured patient records and diagnostic endpoints using Spring Boot, JWT authentication, and MySQL.</p></li>
+              <li><span>03</span><p>Implemented multilingual symptom analysis and automated escalation alerts for high-severity consultations.</p></li>
+            </ol>
+            <footer class="project-trace-footer">
+              <div class="project-trace-tags" aria-label="Technologies used">
+                <span>Java</span><span>Spring Boot</span><span>Spring AI</span><span>MCP</span><span>JWT</span><span>MySQL</span><span>Groq AI</span>
               </div>
-            </div>
-            <span class="project-badge">Flagship</span>
-          </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span>JavaScript</span><span>Firebase</span><span>PWA</span><span>Netlify</span>
-            </div>
-            <h3 class="project-title">MessMate — Mess Meal Tracking Platform</h3>
-            <p class="project-desc">
-              A mobile-first PWA used by a mess business serving 50+ real customers, replacing a manual
-              notebook system. It delivers real-time balance and payment tracking, offline-first support,
-              bilingual English/Hindi UX, usage-based billing, and automated payment reminders.
-            </p>
-          </div>
-        </div>
-
-        <div class="project-card reveal-up delay-2" data-category="fullstack">
-          <div class="project-img-wrap">
-            <img src="https://placehold.co/600x380/0f172a/60a5fa?text=Coming+Soon" alt="Coming Soon" class="project-img" />
-            <div class="project-overlay">
-              <div class="project-links">
-                <a href="https://github.com/iswayamverma" target="_blank" rel="noopener noreferrer" class="proj-link"><i data-lucide="github"></i> Code</a>
-                <span class="proj-link" aria-label="Live demo coming soon"><i data-lucide="clock-3"></i> Coming Soon</span>
+              <div class="project-trace-actions">
+                <a href="https://github.com/Swayamverma8/Virtual-Ai-Doctor" target="_blank" rel="noopener noreferrer" class="project-trace-source">Source <span aria-hidden="true">↗</span></a>
+                <a href="https://virtual-ai-doctor-frontend.vercel.app" target="_blank" rel="noopener noreferrer" class="project-trace-visit">Visit <span aria-hidden="true">↗</span></a>
               </div>
-            </div>
+            </footer>
           </div>
-          <div class="project-body">
-            <div class="project-tags">
-              <span>React</span><span>Firebase</span><span>Socket.io</span>
+        </article>
+      </template>
+
+      <template class="project-trace-template" data-project-label="LIVE" data-project-title="Garv Jaisal Verma" data-project-subtitle="Official artist platform &amp; streaming hub">
+        <article class="project-trace">
+          <div class="project-trace-content">
+            <div class="project-trace-meta"><span>Project Trace</span><span>03 / 05</span></div>
+            <div class="project-trace-heading">
+              <div>
+                <p class="project-trace-eyebrow">Live · Full Stack</p>
+                <h3 class="project-trace-title">Garv Jaisal Verma</h3>
+                <p class="project-trace-subtitle">Official artist platform &amp; streaming hub</p>
+              </div>
+              <div class="project-trace-metric"><strong>Live</strong><span>Artist Platform</span></div>
             </div>
-            <h3 class="project-title">Real-time Chat App</h3>
-            <p class="project-desc">
-              A real-time messaging app with group chats, media sharing, online presence
-              indicators, and Firebase authentication and cloud storage.(Coming Soon)
-            </p>
+            <p class="project-trace-summary">Official web platform for singer-songwriter and producer Garv Jaisal Verma, integrating discography playback, streaming links, and booking inquiries.</p>
+            <ol class="project-trace-highlights">
+              <li><span>01</span><p>Designed a dark, atmospheric visual layout with interactive audio previews and discography showcase.</p></li>
+              <li><span>02</span><p>Integrated direct streaming links across Spotify and Apple Music alongside an electronic press kit (EPK).</p></li>
+              <li><span>03</span><p>Built a responsive collaboration and booking contact workflow deployed on Vercel.</p></li>
+            </ol>
+            <footer class="project-trace-footer">
+              <div class="project-trace-tags" aria-label="Technologies used">
+                <span>Next.js</span><span>React</span><span>Vercel</span>
+              </div>
+              <div class="project-trace-actions">
+                <a href="https://github.com/iswayamverma/Garv-Jaisal-Verma---Official-Website" target="_blank" rel="noopener noreferrer" class="project-trace-source">Source <span aria-hidden="true">↗</span></a>
+                <a href="https://garv-jaisal-verma-official-website.vercel.app/" target="_blank" rel="noopener noreferrer" class="project-trace-visit">Visit <span aria-hidden="true">↗</span></a>
+              </div>
+            </footer>
           </div>
-        </div>
+        </article>
+      </template>
 
-      </div>
+      <template class="project-trace-template" data-project-label="LIVE" data-project-title="Black Heart" data-project-subtitle="Official band website &amp; booking portal">
+        <article class="project-trace">
+          <div class="project-trace-content">
+            <div class="project-trace-meta"><span>Project Trace</span><span>04 / 05</span></div>
+            <div class="project-trace-heading">
+              <div>
+                <p class="project-trace-eyebrow">Live · Full Stack</p>
+                <h3 class="project-trace-title">Black Heart</h3>
+                <p class="project-trace-subtitle">Official band website &amp; booking portal</p>
+              </div>
+              <div class="project-trace-metric"><strong>Live</strong><span>Band &amp; Events</span></div>
+            </div>
+            <p class="project-trace-summary">Official website for Black Heart, a Bollywood, Sufi &amp; Rock band from Delhi, featuring a video hero, custom audio player, and event booking system.</p>
+            <ol class="project-trace-highlights">
+              <li><span>01</span><p>Built a custom browser audio player, live tour schedule, and media gallery with YouTube integration.</p></li>
+              <li><span>02</span><p>Implemented a full backend booking and inquiry pipeline for live shows and event organizers.</p></li>
+              <li><span>03</span><p>Optimized media loading and mobile responsiveness for fans and promoters.</p></li>
+            </ol>
+            <footer class="project-trace-footer">
+              <div class="project-trace-tags" aria-label="Technologies used">
+                <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Vercel</span>
+              </div>
+              <div class="project-trace-actions">
+                <a href="https://github.com/Swayamverma8/blackheart" target="_blank" rel="noopener noreferrer" class="project-trace-source">Source <span aria-hidden="true">↗</span></a>
+                <a href="https://blackheart-three.vercel.app" target="_blank" rel="noopener noreferrer" class="project-trace-visit">Visit <span aria-hidden="true">↗</span></a>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </template>
 
-      <div class="projects-cta reveal-up">
-        
-        <a href="https://github.com/iswayamverma" target="_blank" rel="noopener noreferrer" class="btn btn-outline">
-          <i data-lucide="github"></i> View All on GitHub
+      <template class="project-trace-template" data-project-label="LIVE" data-project-title="Developer Portfolio" data-project-subtitle="Minimalist engineering portfolio &amp; API">
+        <article class="project-trace">
+          <div class="project-trace-content">
+            <div class="project-trace-meta"><span>Project Trace</span><span>05 / 05</span></div>
+            <div class="project-trace-heading">
+              <div>
+                <p class="project-trace-eyebrow">Live · Full Stack</p>
+                <h3 class="project-trace-title">Developer Portfolio</h3>
+                <p class="project-trace-subtitle">Minimalist engineering portfolio &amp; API</p>
+              </div>
+              <div class="project-trace-metric"><strong>Full Stack</strong><span>Spring + Brevo</span></div>
+            </div>
+            <p class="project-trace-summary">A minimalist full-stack developer portfolio featuring live GitHub activity integration and a custom Spring Boot contact service.</p>
+            <ol class="project-trace-highlights">
+              <li><span>01</span><p>Designed a monochrome editorial UI with interactive scroll-linked navigation and live GitHub metrics.</p></li>
+              <li><span>02</span><p>Built a dedicated Spring Boot REST backend integrated with Brevo API for reliable email delivery.</p></li>
+              <li><span>03</span><p>Deployed frontend and backend services seamlessly across Vercel and Render.</p></li>
+            </ol>
+            <footer class="project-trace-footer">
+              <div class="project-trace-tags" aria-label="Technologies used">
+                <span>JavaScript</span><span>Spring Boot</span><span>REST APIs</span><span>Vercel</span><span>Render</span>
+              </div>
+              <div class="project-trace-actions">
+                <a href="https://github.com/Swayamverma8/swayam-portfolio" target="_blank" rel="noopener noreferrer" class="project-trace-source">Source <span aria-hidden="true">↗</span></a>
+                <a href="https://swayam-portfolio-eta.vercel.app" target="_blank" rel="noopener noreferrer" class="project-trace-visit">Visit <span aria-hidden="true">↗</span></a>
+              </div>
+            </footer>
+          </div>
+        </article>
+      </template>
+    </div>
+
+    <div class="projects-container projects-footer">
+        <a href="https://github.com/iswayamverma" target="_blank" rel="noopener noreferrer" class="projects-github-cta">
+          <i data-lucide="github" aria-hidden="true"></i> View All on GitHub
         </a>
-      </div>
     </div>
   </section>
 
