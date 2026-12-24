@@ -14,14 +14,10 @@ document.addEventListener('DOMContentLoaded', () => {
   /* ================================================
      NAVBAR: scroll class + active link
      ================================================ */
-  const navbar   = document.getElementById('navbar');
   const navLinks = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('section[id]');
 
   window.addEventListener('scroll', () => {
-    // Sticky style
-    navbar.classList.toggle('scrolled', window.scrollY > 30);
-
     // Active nav link based on scroll position
     let current = '';
     sections.forEach(sec => {
@@ -36,23 +32,6 @@ document.addEventListener('DOMContentLoaded', () => {
     const backTop = document.getElementById('backTop');
     if (backTop) backTop.classList.toggle('visible', window.scrollY > 500);
   });
-
-  // Hamburger menu toggle
-  const hamburger = document.getElementById('hamburger');
-  const mobileNav = document.getElementById('navLinks');
-  if (hamburger && mobileNav) {
-    hamburger.addEventListener('click', () => {
-      hamburger.classList.toggle('open');
-      mobileNav.classList.toggle('open');
-    });
-    // Close menu on link click
-    mobileNav.querySelectorAll('a').forEach(link => {
-      link.addEventListener('click', () => {
-        hamburger.classList.remove('open');
-        mobileNav.classList.remove('open');
-      });
-    });
-  }
 
   // Back to top
   const backTop = document.getElementById('backTop');
