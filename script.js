@@ -16,6 +16,67 @@ document.addEventListener('DOMContentLoaded', () => {
      ================================================ */
   const navLinks = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('section[id]');
+  const navbar = document.getElementById('navbar');
+
+  if (navbar) {
+    let lastScrollY = window.scrollY;
+    let isVisible = true;
+    let isHovered = false;
+    let scrollFrame = null;
+
+    const renderNavbarVisibility = () => {
+      navbar.classList.toggle('is-hidden', !isVisible);
+    };
+
+    const updateNavbarVisibility = () => {
+      const currentScrollY = window.scrollY;
+
+      if (currentScrollY < 80) {
+        isVisible = true;
+        lastScrollY = currentScrollY;
+      } else if (currentScrollY > lastScrollY + 10) {
+        if (!isHovered) isVisible = false;
+        lastScrollY = currentScrollY;
+      } else if (currentScrollY < lastScrollY - 8) {
+        isVisible = true;
+        lastScrollY = currentScrollY;
+      }
+
+      renderNavbarVisibility();
+      scrollFrame = null;
+    };
+
+    const handleNavbarScroll = () => {
+      if (scrollFrame === null) {
+        scrollFrame = window.requestAnimationFrame(updateNavbarVisibility);
+      }
+    };
+
+    const handleNavbarMouseEnter = () => {
+      isHovered = true;
+    };
+    const handleNavbarMouseLeave = () => {
+      isHovered = false;
+    };
+    const attachNavbarListeners = () => {
+      navbar.addEventListener('mouseenter', handleNavbarMouseEnter);
+      navbar.addEventListener('mouseleave', handleNavbarMouseLeave);
+      window.addEventListener('scroll', handleNavbarScroll, { passive: true });
+    };
+    const detachNavbarListeners = () => {
+      navbar.removeEventListener('mouseenter', handleNavbarMouseEnter);
+      navbar.removeEventListener('mouseleave', handleNavbarMouseLeave);
+      window.removeEventListener('scroll', handleNavbarScroll);
+      if (scrollFrame !== null) {
+        window.cancelAnimationFrame(scrollFrame);
+        scrollFrame = null;
+      }
+    };
+
+    attachNavbarListeners();
+    window.addEventListener('pagehide', detachNavbarListeners);
+    window.addEventListener('pageshow', attachNavbarListeners);
+  }
 
   window.addEventListener('scroll', () => {
     // Active nav link based on scroll position

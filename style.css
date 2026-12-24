@@ -185,10 +185,19 @@ img {
    ================================================ */
 .navbar {
   position: fixed;
-  top: 24px;
+  top: 20px;
   left: 50%;
-  z-index: 1000;
-  transform: translateX(-50%);
+  z-index: 50;
+  transform: translate(-50%, 0);
+  opacity: 1;
+  pointer-events: auto;
+  transition: transform 300ms ease-out, opacity 300ms ease-out;
+}
+
+.navbar.is-hidden {
+  transform: translate(-50%, -6rem);
+  opacity: 0;
+  pointer-events: none;
 }
 
 .nav-inner {
@@ -2016,7 +2025,7 @@ svg.skill-icon {
 }
 
 @media (max-width: 480px) {
-  .navbar { top: 16px; }
+  .navbar { top: 20px; }
   .nav-inner { padding: 6px; }
   .nav-links { gap: 2px; }
   .nav-links a { width: 40px; height: 40px; }
