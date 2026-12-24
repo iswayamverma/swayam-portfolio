@@ -116,25 +116,6 @@ document.addEventListener('DOMContentLoaded', () => {
   }, { threshold: 0.5 });
 
   statNums.forEach(el => counterObserver.observe(el));
-
-
-  /* ================================================
-     SKILL PROGRESS BARS
-     ================================================ */
-  const bars = document.querySelectorAll('.prof-bar-fill[data-width]');
-
-  const barObserver = new IntersectionObserver((entries) => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.style.width = entry.target.dataset.width + '%';
-        barObserver.unobserve(entry.target);
-      }
-    });
-  }, { threshold: 0.3 });
-
-  bars.forEach(bar => barObserver.observe(bar));
-
-
   /* ================================================
      PROJECT FILTER
      ================================================ */
