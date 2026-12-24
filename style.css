@@ -69,7 +69,11 @@ body {
   background-color: var(--clr-bg);
   color: var(--clr-text);
   line-height: 1.7;
-  overflow-x: hidden;
+  overflow-x: clip;
+}
+
+section[id] {
+  scroll-margin-top: 2rem;
 }
 
 a {
@@ -268,11 +272,13 @@ img {
   transition: opacity 0.2s ease, transform 0.2s ease, visibility 0.2s ease;
 }
 
-.nav-links a:hover::after,
-.nav-links a:focus-visible::after {
-  opacity: 1;
-  visibility: visible;
-  transform: translate(-50%, 0);
+@media (min-width: 640px) and (hover: hover) {
+  .nav-links a:hover::after,
+  .nav-links a:focus-visible::after {
+    opacity: 1;
+    visibility: visible;
+    transform: translate(-50%, 0);
+  }
 }
 
 .nav-links a:focus-visible {

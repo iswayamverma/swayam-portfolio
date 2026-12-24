@@ -17,6 +17,22 @@ document.addEventListener('DOMContentLoaded', () => {
   const navLinks = document.querySelectorAll('.nav-links a');
   const sections = document.querySelectorAll('section[id]');
   const navbar = document.getElementById('navbar');
+  const scrollSpySectionIds = new Set([
+    'hero',
+    'contributions',
+    'skills',
+    'projects',
+    'experience',
+    'contact'
+  ]);
+  const scrollSpySections = Array.from(sections).filter(section =>
+    scrollSpySectionIds.has(section.id)
+  );
+  const setActiveNavLink = (sectionId) => {
+    navLinks.forEach(link => {
+      link.classList.toggle('active', link.getAttribute('href') === `#${sectionId}`);
+    });
+  };
 
   if (navbar) {
     let lastScrollY = window.scrollY;
@@ -78,16 +94,33 @@ document.addEventListener('DOMContentLoaded', () => {
     window.addEventListener('pageshow', attachNavbarListeners);
   }
 
+  if ('IntersectionObserver' in window) {
+    const intersectingSections = new Set();
+    const sectionObserver = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) intersectingSections.add(entry.target);
+        else intersectingSections.delete(entry.target);
+      });
+
+      const activeSection = Array.from(intersectingSections)
+        .sort((a, b) => a.getBoundingClientRect().top - b.getBoundingClientRect().top)[0];
+      if (activeSection) setActiveNavLink(activeSection.id);
+    }, {
+      rootMargin: '-20% 0px -65% 0px',
+      threshold: 0
+    });
+
+    scrollSpySections.forEach(section => sectionObserver.observe(section));
+  }
+
   window.addEventListener('scroll', () => {
-    // Active nav link based on scroll position
-    let current = '';
-    sections.forEach(sec => {
-      if (window.scrollY >= sec.offsetTop - 120) current = sec.id;
-    });
-    navLinks.forEach(link => {
-      link.classList.remove('active');
-      if (link.getAttribute('href') === `#${current}`) link.classList.add('active');
-    });
+    if (!('IntersectionObserver' in window)) {
+      let current = '';
+      scrollSpySections.forEach(section => {
+        if (window.scrollY >= section.offsetTop - 120) current = section.id;
+      });
+      if (current) setActiveNavLink(current);
+    }
 
     // Back-to-top button
     const backTop = document.getElementById('backTop');
