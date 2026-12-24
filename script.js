@@ -477,10 +477,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   /* ================================================
      CONTACT FORM
-     NOTE: This is a demo handler. To actually send
-     emails, integrate with Formspree, EmailJS, or
-     your own backend endpoint.
-     ✏️ REPLACE: Connect to your preferred email service
+     Sends contact details to the Spring Boot API,
+     which handles email delivery through Brevo.
      ================================================ */
   const form       = document.getElementById('contactForm');
   const submitBtn  = document.getElementById('submitBtn');
@@ -557,6 +555,51 @@ document.addEventListener('DOMContentLoaded', () => {
       }
     });
   }
+
+  /* ================================================
+     CONTACT DETAILS: clipboard actions
+     ================================================ */
+  const COPY_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="8" width="13" height="13" rx="2"/><path d="M16 8V5a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h3"/></svg>';
+  const CHECK_ICON = '<svg xmlns="http://www.w3.org/2000/svg" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>';
+  const copyFeedbackTimers = new WeakMap();
+
+  document.querySelectorAll('.copy-button').forEach(button => {
+    const label = button.dataset.copyLabel;
+    const tooltip = button.querySelector('.copy-tooltip');
+
+    button.addEventListener('click', async () => {
+      const currentTimer = copyFeedbackTimers.get(button);
+      if (currentTimer) window.clearTimeout(currentTimer);
+
+      const icon = button.querySelector('svg');
+      try {
+        await navigator.clipboard.writeText(button.dataset.copyValue);
+        button.classList.remove('copy-error');
+        button.classList.add('is-copied');
+        if (icon) icon.outerHTML = CHECK_ICON;
+        if (tooltip) tooltip.textContent = 'Copied';
+        button.setAttribute('aria-label', `${label} copied`);
+      } catch (error) {
+        console.error(`Unable to copy the contact ${label}.`, error);
+        button.classList.remove('is-copied');
+        button.classList.add('copy-error');
+        if (icon) icon.outerHTML = COPY_ICON;
+        if (tooltip) tooltip.textContent = 'Unavailable';
+        button.setAttribute('aria-label', `Unable to copy ${label}`);
+      }
+
+      const timer = window.setTimeout(() => {
+        button.classList.remove('is-copied', 'copy-error');
+        const currentIcon = button.querySelector('svg');
+        if (currentIcon) currentIcon.outerHTML = COPY_ICON;
+        if (tooltip) tooltip.textContent = 'Copy';
+        button.setAttribute('aria-label', `Copy ${label}`);
+        copyFeedbackTimers.delete(button);
+      }, 1800);
+
+      copyFeedbackTimers.set(button, timer);
+    });
+  });
 
   function showStatus(msg, type) {
     if (!formStatus) return;
