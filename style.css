@@ -460,99 +460,232 @@ img {
 
 
 /* ================================================
-   5. ABOUT SECTION
+   5. GITHUB CONTRIBUTIONS
    ================================================ */
-.about {
-  background: var(--clr-bg-2);
+.contributions {
+  padding: 64px 0;
+  background: var(--clr-bg);
 }
 
-.about-grid {
-  display: grid;
-  grid-template-columns: 1fr 1.3fr;
-  gap: 80px;
-  align-items: center;
+.contributions-container {
+  width: 90%;
+  max-width: 64rem;
+  margin-inline: auto;
 }
 
-.about-img-wrap {
-  position: relative;
-}
-
-.about-photo {
-  width: 100%;
-  max-width: 420px;
-  border-radius: var(--radius-lg);
-  filter: grayscale(15%);
-  transition: filter var(--transition);
-  box-shadow: var(--shadow);
-}
-.about-photo:hover { filter: grayscale(0%); }
-
-.about-exp-badge {
-  position: absolute;
-  bottom: -20px;
-  right: -20px;
-  background: #FFFFFF;
-  color: #0A0A0A;
-  width: 110px;
-  height: 110px;
-  border-radius: 50%;
+.contributions-header {
   display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  font-family: var(--font-display);
-  text-align: center;
-  box-shadow: 0 0 20px rgba(255,255,255,0.12);
-}
-
-.exp-num {
-  font-size: 2rem;
-  font-weight: 800;
-  line-height: 1;
-}
-.exp-label {
-  font-size: 0.7rem;
-  font-weight: 600;
-  line-height: 1.3;
-  text-align: center;
-}
-
-.about-para {
-  color: var(--clr-text-muted);
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
   margin-bottom: 20px;
-  font-size: 1.02rem;
 }
 
-.about-stats {
+.contributions-label {
+  margin-bottom: 4px;
+  color: #52525B;
+  font-size: 0.75rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  line-height: 1.4;
+  text-transform: uppercase;
+}
+
+.contributions-profile,
+.contributions-view {
+  color: #71717A;
+  font-size: 0.75rem;
+  transition: color 0.2s ease;
+}
+
+.contributions-profile:hover,
+.contributions-view:hover {
+  color: #FFFFFF;
+}
+
+.contributions-view {
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.contributions-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 96px;
+  align-items: start;
+  gap: 16px;
+}
+
+.contribution-card {
+  min-width: 0;
+  padding: 20px;
+  border: 1px solid #1E1E1E;
+  border-radius: 12px;
+  background: #0E0E0E;
+}
+
+.contribution-scroll {
+  overflow-x: auto;
+  padding: 2px 0 8px;
+  scrollbar-width: thin;
+  scrollbar-color: #262626 transparent;
+}
+
+.contribution-months {
+  display: grid;
+  gap: 3px;
+  min-width: max-content;
+  margin-bottom: 8px;
+  color: #71717A;
+  font-size: 0.6875rem;
+  line-height: 1.2;
+}
+
+.contribution-grid {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: 10px;
+  grid-template-rows: repeat(7, 10px);
+  gap: 3px;
+  width: max-content;
+}
+
+.contribution-day,
+.contribution-skeleton-cell {
+  width: 10px;
+  height: 10px;
+  padding: 0;
+  border: 0;
+  border-radius: 2px;
+}
+
+.contribution-day {
+  position: relative;
+  cursor: pointer;
+  transition: outline-color 0.15s ease, transform 0.15s ease;
+}
+
+.contribution-day:hover,
+.contribution-day:focus-visible {
+  z-index: 1;
+  outline: 1px solid #A1A1AA;
+  outline-offset: 1px;
+  transform: scale(1.12);
+}
+
+.contribution-day:focus-visible {
+  box-shadow: 0 0 0 2px #0E0E0E;
+}
+
+.level-0 { background: #161616; }
+.level-1 { background: #3F3F46; }
+.level-2 { background: #71717A; }
+.level-3 { background: #A1A1AA; }
+.level-4 { background: #FFFFFF; }
+
+.contribution-skeleton-cell {
+  background: #1A1A1A;
+  animation: contributionPulse 1.2s ease-in-out infinite alternate;
+}
+
+@keyframes contributionPulse {
+  to { opacity: 0.45; }
+}
+
+.contribution-status {
+  min-height: 18px;
+  margin-top: 8px;
+  color: #71717A;
+  font-size: 0.75rem;
+}
+
+.contribution-footer {
   display: flex;
-  gap: 32px;
-  margin: 36px 0;
+  align-items: center;
+  justify-content: space-between;
   flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 10px;
+  padding-top: 14px;
+  border-top: 1px solid #1A1A1A;
 }
 
-.stat-item {
+.contribution-total {
+  color: #A1A1AA;
+  font-size: 0.75rem;
+}
+
+.contribution-legend {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  color: #A1A1AA;
+  font-size: 0.6875rem;
+}
+
+.contribution-legend .contribution-day {
+  flex: 0 0 10px;
+  cursor: default;
+}
+
+.contribution-legend .contribution-day:hover {
+  outline: 0;
+  transform: none;
+}
+
+.contribution-years {
   display: flex;
   flex-direction: column;
-  align-items: flex-start;
+  gap: 8px;
 }
 
-.stat-num {
-  font-family: var(--font-display);
-  font-size: 2.4rem;
-  font-weight: 800;
-  color: var(--clr-accent);
-  line-height: 1;
+.contribution-year {
+  padding: 8px 12px;
+  border: 1px solid #1A1A1A;
+  border-radius: 8px;
+  background: transparent;
+  color: #52525B;
+  font-family: var(--font-body);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: background 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.stat-label {
-  font-size: 0.8rem;
-  color: var(--clr-text-muted);
-  text-transform: uppercase;
-  letter-spacing: 0.08em;
-  margin-top: 4px;
+.contribution-year:hover {
+  color: #A1A1AA;
 }
 
-.about-actions { margin-top: 8px; }
+.contribution-year.active {
+  border-color: #2E2E2E;
+  background: #181818;
+  color: #FFFFFF;
+}
+
+.contribution-tooltip {
+  position: fixed;
+  z-index: 1100;
+  padding: 6px 9px;
+  border: 1px solid #262626;
+  border-radius: 6px;
+  background: #141414;
+  color: #FFFFFF;
+  font-size: 0.6875rem;
+  line-height: 1.3;
+  white-space: nowrap;
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+  transform: translate(-50%, calc(-100% + 4px));
+  transition: opacity 0.12s ease, transform 0.12s ease, visibility 0.12s ease;
+}
+
+.contribution-tooltip.visible {
+  opacity: 1;
+  visibility: visible;
+  transform: translate(-50%, -100%);
+}
 
 
 /* ================================================
@@ -1232,9 +1365,6 @@ svg.skill-icon {
 
 /* Tablet */
 @media (max-width: 1024px) {
-  .about-grid { grid-template-columns: 1fr; gap: 48px; }
-  .about-image-col { text-align: center; }
-  .about-img-wrap { display: inline-block; }
   .timeline-wrap { grid-template-columns: 1fr; gap: 40px; }
   .contact-grid { grid-template-columns: 1fr; }
 }
@@ -1264,9 +1394,6 @@ svg.skill-icon {
   .hero-socials { justify-content: center; }
   .hero-bio { margin-inline: auto; }
 
-  /* About */
-  .about-stats { gap: 20px; }
-
   /* Skills */
   .form-row { grid-template-columns: 1fr; }
   .contact-grid > * { min-width: 0; }
@@ -1288,9 +1415,21 @@ svg.skill-icon {
   .nav-links { gap: 2px; }
   .nav-links a { width: 40px; height: 40px; }
   .hero-name { font-size: clamp(2.25rem, 10vw, 2.6rem); }
-  .about-exp-badge { width: 90px; height: 90px; bottom: -10px; right: 10px; }
-  .exp-num { font-size: 1.6rem; }
   .contact-form-wrap { padding: 24px; }
+}
+
+@media (max-width: 767px) {
+  .contributions-layout {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .contribution-years {
+    flex-direction: row;
+  }
+
+  .contribution-year {
+    flex: 1;
+  }
 }
 
 @media (hover: none) {

@@ -96,10 +96,12 @@
   <nav class="navbar" id="navbar">
     <div class="nav-inner">
       <ul class="nav-links" id="navLinks">
-        <li><a href="#about" aria-label="About" data-tooltip="About"><i data-lucide="user-round" aria-hidden="true"></i></a></li>
+        <li><a href="#hero" aria-label="Home" data-tooltip="Home"><i data-lucide="house" aria-hidden="true"></i></a></li>
+        <li><a href="#contributions" aria-label="GitHub contributions" data-tooltip="Contributions"><i data-lucide="calendar-days" aria-hidden="true"></i></a></li>
         <li><a href="#skills" aria-label="Skills" data-tooltip="Skills"><i data-lucide="code-2" aria-hidden="true"></i></a></li>
         <li><a href="#projects" aria-label="Projects" data-tooltip="Projects"><i data-lucide="folder" aria-hidden="true"></i></a></li>
         <li><a href="#experience" aria-label="Experience" data-tooltip="Experience"><i data-lucide="briefcase" aria-hidden="true"></i></a></li>
+        <li><a href="images/resume.pdf" target="_blank" rel="noopener noreferrer" aria-label="Resume" data-tooltip="Resume"><i data-lucide="file-text" aria-hidden="true"></i></a></li>
         <li><a href="#contact" aria-label="Contact" data-tooltip="Contact"><i data-lucide="mail" aria-hidden="true"></i></a></li>
       </ul>
     </div>
@@ -148,51 +150,40 @@
     </div>
   </section>
 
-  <section class="about section" id="about">
-    <div class="container">
-      <div class="section-tag reveal-up">About Me</div>
-      <div class="about-grid">
-        <div class="about-image-col reveal-left">
-          <div class="about-img-wrap">
-            <img
-              src="https://res.cloudinary.com/dnamu1f9w/image/upload/q_auto,f_auto,w_840/v1787450166/profilePicture2_nvzlca.png"
-              alt="Swayam Verma, B.Tech Computer Science student" class="about-photo" />
-            <div class="about-exp-badge">
-              <span class="exp-num">1+</span>
-              <span class="exp-label">Year<br />Experience</span>
+  <section class="contributions" id="contributions">
+    <div class="contributions-container">
+      <div class="contributions-header">
+        <div>
+          <h2 class="contributions-label">GitHub Contributions</h2>
+          <a class="contributions-profile" href="https://github.com/iswayamverma" target="_blank" rel="noopener noreferrer">github.com/iswayamverma</a>
+        </div>
+        <a class="contributions-view" href="https://github.com/iswayamverma" target="_blank" rel="noopener noreferrer">View GitHub <span aria-hidden="true">↗</span></a>
+      </div>
+      <div class="contributions-layout">
+        <div class="contribution-card" id="contributionCard" aria-busy="true">
+          <div class="contribution-scroll">
+            <div class="contribution-months" id="contributionMonths" aria-hidden="true"></div>
+            <div class="contribution-grid" id="contributionGrid" role="group" aria-label="GitHub contributions by day"></div>
+          </div>
+          <p class="contribution-status" id="contributionStatus" role="status" aria-live="polite">Loading GitHub contributions…</p>
+          <div class="contribution-footer">
+            <span class="contribution-total" id="contributionTotal">Loading contributions…</span>
+            <div class="contribution-legend" aria-label="Contribution intensity scale">
+              <span>Less</span>
+              <span class="contribution-day level-0" aria-hidden="true"></span>
+              <span class="contribution-day level-1" aria-hidden="true"></span>
+              <span class="contribution-day level-2" aria-hidden="true"></span>
+              <span class="contribution-day level-3" aria-hidden="true"></span>
+              <span class="contribution-day level-4" aria-hidden="true"></span>
+              <span>More</span>
             </div>
           </div>
         </div>
-        <div class="about-text-col reveal-right">
-          
-          <h2 class="section-title">I'm <span class="highlight">Swayam Verma</span>, a Developer</h2>
-          
-          <p class="about-para">
-            I'm a final-year Computer Science engineer focused on backend systems, agentic AI, and products
-            that solve problems for real users. I build with Java, Spring Boot, Spring AI, and MCP.
-          </p>
-          <p class="about-para">
-            MessMate is used by 50+ real customers, while Virtual AI Doctor explores tool-calling AI
-            with persistent context and secure APIs. I'm looking for founding engineer and early backend
-            roles where I can take ownership from idea to production.
-          </p>
-          <div class="about-stats">
-            
-            <div class="stat-item"><span class="stat-num" data-target="2">2+</span><span class="stat-label">Major
-                Projects Shipped</span></div>
-            <div class="stat-item"><span class="stat-num" data-target="50">50+</span><span
-                class="stat-label">Real Users</span></div>
-            <div class="stat-item"><span class="stat-num" data-target="1">1+</span><span class="stat-label">Agentic AI
-                System</span></div>
-          </div>
-          <div class="about-actions">
-            <a href="images/resume.pdf" target="_blank" rel="noopener noreferrer" class="btn btn-primary"><i data-lucide="eye"></i> View
-              Resume</a>
-          </div>
-        </div>
+        <div class="contribution-years" id="contributionYears" role="group" aria-label="Select contributions year"></div>
       </div>
     </div>
   </section>
+  <div class="contribution-tooltip" id="contributionTooltip" role="tooltip"></div>
 
   <section class="skills section" id="skills">
     <div class="container">
